@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Class 9–10 Result Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<style>
+/* The page is drawn at 688 x 973 px (same grid as the reference picture),
+   then zoomed to exactly A4 (210 x 297 mm) so every position matches the picture. */
+*{box-sizing:border-box}
+@page{size:A4 portrait;margin:0}
+:root{--z:1.1538;--rh:20px;--tfs:9.8px;--ink:#1a1a1a;--grid:#707070;--cyan:#33b5e5}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#e9edf0;color:var(--ink);font:12px/1.15 "Noto Serif","Droid Serif","Times New Roman",serif}
+
+/* ---------- toolbar (screen only) ---------- */
+.toolbar{max-width:794px;margin:10px auto;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font:12px Arial,sans-serif;padding:0 8px}
+button,select{padding:7px 9px;border:1px solid #9eafb8;border-radius:5px;background:#fff;color:#183a4a;font:inherit;cursor:pointer}
+button.primary{background:#164f69;color:#fff;border-color:#164f69}
+.tip{flex-basis:100%;color:#45545b}
+
+/* ---------- page ---------- */
+.page{position:relative;width:688px;height:973px;zoom:var(--z);margin:0 auto 15px;padding:5px 22px 0;background:#fff;border:3px dashed var(--cyan);overflow:hidden;box-shadow:0 4px 18px #0002}
+.content{position:relative;z-index:2;height:100%}
+.wm{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.wmText{position:absolute;left:-260px;top:-260px;width:1300px;transform:rotate(-30deg);font:italic 15px/34px "Noto Serif",serif;color:rgba(0,0,0,.055);white-space:nowrap}
+#wmLogo{position:absolute;left:175px;top:290px;width:330px;height:330px;object-fit:contain;opacity:.07;filter:grayscale(1)}
+[contenteditable=true]{outline:0}
+[contenteditable=true]:focus{outline:1px dashed #1685b2;background:#effaff}
+
+/* ---------- header ---------- */
+.header{position:relative;height:77px}
+.logo{position:absolute;left:23px;top:0;width:64px;height:64px;border:1.5px dashed #8aa;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;color:#567;font:bold 8px/1.2 Arial,sans-serif;overflow:hidden}
+.logo:hover{background:#effaff}
+.logo img{width:100%;height:100%;object-fit:contain;display:block}
+img[hidden]{display:none!important}
+.logo.has{border:0;border-radius:0;overflow:visible}
+.logo.has .logoHint{display:none}
+.titles{position:absolute;left:68px;right:0;top:3px;text-align:center}
+.schoolname{height:40px;line-height:40px;white-space:nowrap;font-family:"UnifrakturCook","Old English Text MT",serif;font-weight:700;font-size:40px;color:#111}
+.cyanline{width:263px;height:2px;background:var(--cyan);margin:0 auto}
+.exam1{font-size:12.5px;line-height:14px;margin-top:1px;text-transform:uppercase}
+.exam2{font-size:9.5px;line-height:11px;font-weight:700;text-transform:uppercase}
+
+/* ---------- student info ---------- */
+.meta{display:grid;grid-template-columns:310px 205px 125px;height:74px}
+.mc{border-left:3px solid #bdbdbd;padding-left:4px;height:73px;font-size:12px;line-height:14.6px;text-transform:uppercase}
+.mc .name{font-weight:700;white-space:nowrap}
+.r{display:grid;grid-template-columns:64px 1fr}
+.r .v::before{content:":"}
+.mc:nth-child(2) .r{grid-template-columns:68px 1fr}
+.st{height:24px;line-height:25px;text-align:center;font-weight:700;font-size:13px;text-transform:uppercase}
+
+/* ---------- marks table ---------- */
+table{border-collapse:collapse;width:100%;table-layout:fixed}
+th,td{border:1px solid var(--grid);padding:0 2px;vertical-align:middle;text-align:center;font-weight:400;overflow:hidden}
+.marks thead th{font-size:9.7px;line-height:12px;height:20px}
+.marks thead tr:first-child th{border-top:2px solid #111;height:19px}
+.marks thead tr:nth-child(2) th{height:21px}
+.marks thead .u{text-transform:uppercase}
+.marks tbody td{height:var(--rh);font-size:var(--tfs);line-height:calc(var(--tfs) + 1.6px)}
+.marks td.code{font-size:var(--tfs)}
+.marks td.sub{text-align:left;text-transform:uppercase;padding:1px 3px 1px 5px;position:relative}
+.marks td.sub>div{display:block}
+.marks td.sub:has(.fm){padding-right:32px}
+.marks td b,.marks td.b{font-weight:700}
+.n{width:100%;min-width:0;border:0;background:transparent;text-align:center;font:700 10.5px "Noto Serif","Times New Roman",serif;padding:0;color:#111;outline:0;height:calc(var(--rh) - 2px)}
+.n:focus{background:#eaf8ff;outline:1px solid #1685b2}
+.fm{position:absolute;right:1px;bottom:0;font:8px Arial,sans-serif;color:#667;background:#fff;text-transform:none}
+.fm input{width:25px;font:8px Arial,sans-serif;border:1px solid #bbb;padding:0 1px;text-align:center}
+.marks tfoot td{height:20px;font-size:9.8px;border-bottom:2px solid #111}
+.marks tfoot td.b{font-size:10.5px}
+
+/* ---------- lower panels ---------- */
+.lower{margin-top:5px;height:330px;display:grid;grid-template-columns:275px 182px 172px;column-gap:5.5px}
+.panel{display:flex;flex-direction:column;min-width:0}
+.pt{height:21px;line-height:22px;text-align:center;font-weight:700;font-size:13.5px;border-bottom:2px solid #111;text-transform:uppercase;white-space:nowrap}
+.panel table{margin-top:2px}
+.panel td,.panel th{font-size:9.6px;line-height:11.5px}
+.overall th{height:19px}
+.overall td{height:21.5px}
+.attendance th{height:20px}
+.attendance td{height:24.5px;font-size:10px}
+.gpa th{height:20px}
+.gpa td{height:22px}
+.sub2{margin-top:auto}
+.sub2 table td{height:24.5px}
+.sub2 table td:only-child{padding:2px 4px}
+
+/* ---------- signatures ---------- */
+.sig{position:absolute;top:916px;text-align:center;font-size:13px;line-height:19.5px}
+.sig::before{content:"";display:block;border-top:1.5px dotted #777;margin-bottom:2px}
+#sigG{left:54px;width:128px}
+#sigT{left:262px;width:132px}
+#sigH{left:460px;width:160px}
+#sigH::before{width:142px}
+.sigimgbox{position:absolute;left:36px;bottom:calc(100% - 2px);width:112px;height:50px;display:flex;align-items:flex-end;justify-content:center;cursor:pointer;border:1px dashed transparent}
+.sigimgbox:hover{border-color:#8aa;background:#effaff}
+.sigimgbox img{max-width:100%;max-height:100%;display:block}
+.notice{position:absolute;bottom:0;left:0;right:0;text-align:center;font:6px Arial,sans-serif;color:#aaa;letter-spacing:.3px}
+
+@media print{
+ :root{--z:1.1538!important}
+ body{background:#fff}
+ .toolbar,.noprint,.fm,.logoHint{display:none!important}
+ .page{margin:0;box-shadow:none;page-break-after:avoid;break-after:avoid}
+ [contenteditable=true]:focus,.n:focus{outline:0;background:transparent}
+ .logo:not(.has){visibility:hidden}
+ .sigimgbox:hover{border-color:transparent;background:transparent}
+}
+</style>
+</head>
+<body>
+<div class="toolbar">
+ <label>Class <select id="classSelect" onchange="loadSubjects()"><option value="9">Class 9</option><option value="10">Class 10</option></select></label>
+ <label>Group <select id="groupSelect" onchange="loadSubjects()"><option value="science">Science</option><option value="humanities">Humanities</option><option value="business">Business Studies</option><option value="general">General / common</option></select></label>
+ <button class="primary" onclick="window.print()">Print / Save PDF</button>
+ <button onclick="pickLogo()">Import logo</button>
+ <button onclick="removeLogo()">Remove logo</button>
+ <button onclick="pickSig()">Import signature</button>
+ <button onclick="addSubject()">Add subject</button>
+ <button onclick="resetSheet()">Reset</button>
+ <span class="tip">A4 one-page layout. Click any text to edit. Click the circle at the top-left to import your logo. The small “/100” box beside each subject (screen only) sets its full marks. Print with Paper A4, Margins None, Scale 100%, Headers and footers off.</span>
+</div>
+<input type="file" id="logoFile" accept="image/*" hidden>
+<input type="file" id="sigFile" accept="image/*" hidden>
+
+<main class="page" id="page">
+ <div class="wm"><img id="wmLogo" alt="" hidden><div class="wmText" id="wmText"></div></div>
+ <div class="content" id="content">
+  <header class="header">
+   <div class="logo" id="logoBox" role="button" tabindex="0" title="Click to import logo"><img id="logoImg" alt="School logo" hidden><span class="logoHint">Click to<br>import<br>logo</span></div>
+   <div class="titles">
+    <div class="schoolname" id="schoolName" contenteditable="true" spellcheck="false">School Name</div>
+    <div class="cyanline"></div>
+    <div class="exam1" contenteditable="true" spellcheck="false">Final Examination-2026</div>
+    <div class="exam2" id="exam2" contenteditable="true" spellcheck="false">Nine/Equivalent Result Publication 2026</div>
+   </div>
+  </header>
+
+  <section class="meta">
+   <div class="mc">
+    <div class="name" contenteditable="true" spellcheck="false">Student Full Name</div>
+    <div class="r"><span>Father</span><span class="v"><span contenteditable="true" spellcheck="false">Father’s Name</span></span></div>
+    <div class="r"><span>Mother</span><span class="v"><span contenteditable="true" spellcheck="false">Mother’s Name</span></span></div>
+    <div class="r"><span>SID</span><span class="v"><span contenteditable="true" spellcheck="false">0000000</span></span></div>
+    <div class="r"><span>DOB</span><span class="v"><span contenteditable="true" spellcheck="false">YYYY-MM-DD</span></span></div>
+   </div>
+   <div class="mc">
+    <div class="r"><span>Shift</span><span class="v"><span contenteditable="true" spellcheck="false">Day</span></span></div>
+    <div class="r"><span>Board</span><span class="v"><span contenteditable="true" spellcheck="false"></span></span></div>
+    <div class="r"><span>Class</span><span class="v"><span id="classLabel" contenteditable="true" spellcheck="false">Nine</span></span></div>
+    <div class="r"><span>Group</span><span class="v"><span id="groupLabel" contenteditable="true" spellcheck="false">Science</span></span></div>
+    <div class="r"><span>Section</span><span class="v"><span contenteditable="true" spellcheck="false">A</span></span></div>
+   </div>
+   <div class="mc">
+    <div class="r"><span>Roll No</span><span class="v"><span contenteditable="true" spellcheck="false">00</span></span></div>
+    <div class="r"><span>GPA</span><span class="v"><span id="gpaValue"></span></span></div>
+    <div class="r"><span>Grade</span><span class="v"><span id="gradeValue"></span></span></div>
+    <div class="r"><span>Merit</span><span class="v"><span contenteditable="true" spellcheck="false"></span></span></div>
+   </div>
+  </section>
+
+  <div class="st">Subject-Wise Grade &amp; Mark Sheet</div>
+  <table class="marks" id="marks">
+   <colgroup><col style="width:40px"><col style="width:148px"><col style="width:35px"><col style="width:40px"><col style="width:37px"><col style="width:37px"><col style="width:36px"><col style="width:37px"><col style="width:41px"><col style="width:42px"><col style="width:39px"><col style="width:37px"><col style="width:37px"><col style="width:34px"></colgroup>
+   <thead>
+    <tr><th rowspan="2" class="u">Code</th><th rowspan="2" class="u">Subject</th><th colspan="12" class="u">Final Examination</th></tr>
+    <tr><th colspan="2">Written</th><th colspan="2">MCQ</th><th colspan="2">CA</th><th colspan="2">Practical</th><th>Total</th><th>Highest</th><th>GP</th><th>Grade</th></tr>
+   </thead>
+   <tfoot><tr><td></td><td colspan="9">Total Marks &amp; GPA =</td><td id="totalMarks" class="b"></td><td id="totalHighest" class="b"></td><td id="overallGP" class="b"></td><td id="overallGrade" class="b"></td></tr></tfoot>
+  </table>
+
+  <section class="lower" id="lower">
+   <div class="panel">
+    <div class="pt">Overall Report</div>
+    <table class="overall"><colgroup><col style="width:48px"><col style="width:24px"><col style="width:22px"><col style="width:21px"><col style="width:21px"><col style="width:38px"><col style="width:36px"><col style="width:49px"><col style="width:16px"></colgroup>
+     <thead><tr><th>Code</th><th>W</th><th>M</th><th>P</th><th>C</th><th>TwCA</th><th>80%</th><th>GTwCA</th><th>Gp</th></tr></thead>
+     <tbody id="overallRows"></tbody>
+    </table>
+   </div>
+   <div class="panel">
+    <div class="pt">Attendance Report</div>
+    <table class="attendance"><tr><th colspan="2">Month : Presence/Working Days</th></tr>
+     <tr><td contenteditable="true">Jan : --/--</td><td contenteditable="true">Feb : --/--</td></tr>
+     <tr><td contenteditable="true">Mar : --/--</td><td contenteditable="true">Apr : --/--</td></tr>
+     <tr><td contenteditable="true">May : --/--</td><td contenteditable="true">Jun : --/--</td></tr>
+     <tr><td contenteditable="true">Jul : --/--</td><td contenteditable="true">Aug : --/--</td></tr>
+     <tr><td contenteditable="true">Sep : --/--</td><td contenteditable="true">Oct : --/--</td></tr>
+     <tr><td contenteditable="true">Nov : --/--</td><td contenteditable="true">Dec : --/--</td></tr>
+    </table>
+    <div class="sub2"><div class="pt">Extra Activities</div>
+     <table><tr><td contenteditable="true">Cultural Activity/Dramatic Performance</td></tr><tr><td contenteditable="true">Scout/BNCC/Red Crescent</td></tr><tr><td contenteditable="true">Games And Sports</td></tr><tr><td contenteditable="true">Math/Science Olympiad</td></tr></table>
+    </div>
+   </div>
+   <div class="panel">
+    <div class="pt">GPA Grading</div>
+    <table class="gpa"><colgroup><col style="width:92px"><col style="width:40px"><col style="width:40px"></colgroup>
+     <tr><th>Range Of Marks(%)</th><th>Grade</th><th>Point</th></tr>
+     <tr><td>80 Or Above</td><td>A+</td><td>5.00</td></tr>
+     <tr><td>70 To 79</td><td>A</td><td>4.00</td></tr>
+     <tr><td>60 To 69</td><td>A-</td><td>3.50</td></tr>
+     <tr><td>50 To 59</td><td>B</td><td>3.00</td></tr>
+     <tr><td>40 To 49</td><td>C</td><td>2.00</td></tr>
+     <tr><td>33 To 39</td><td>D</td><td>1.00</td></tr>
+     <tr><td>Below 33</td><td>F</td><td>0.00</td></tr>
+    </table>
+    <div class="sub2"><div class="pt">Achievement</div>
+     <table><tr><td contenteditable="true">Outstanding</td></tr><tr><td contenteditable="true">Excellent</td></tr><tr><td contenteditable="true">Good</td></tr><tr><td contenteditable="true">Need To Improve</td></tr></table>
+    </div>
+   </div>
+  </section>
+ </div>
+
+ <div class="sig" id="sigG" contenteditable="true" spellcheck="false">Signature<br>(Guardian)</div>
+ <div class="sig" id="sigT" contenteditable="true" spellcheck="false">Signature (Class Teacher)</div>
+ <div class="sig" id="sigH"><div class="sigimgbox" id="sigBox" title="Click to import signature"><img id="sigImg" alt="" hidden></div><span contenteditable="true" spellcheck="false">Signature (Head Master)</span></div>
+ <div class="notice">Unofficial editable template</div>
+</main>
+
+<script>
+/* ---------- subject data ---------- */
+const L=(c,n,full=100)=>({codes:[c],names:[n],full});
+const P=(c1,n1,c2,n2,full=200)=>({codes:[c1,c2],names:[n1,n2],full});
+const common=[
+ P('101','Bengali 1st Paper','102','Bengali 2nd Paper'),
+ P('107','English 1st Paper','108','English 2nd Paper'),
+ L('109','Mathematics'),L('111','Islam and Moral Education'),L('127','General Science'),
+ L('147','Arts & Crafts / Physical Education / Agriculture',50),
+ L('150','Bangladesh and Global Studies'),L('154','Information and Communication Technology',50)
+];
+const groups={
+ science:common.concat([L('136','Physics'),L('137','Chemistry'),L('138','Biology'),L('126','Higher Mathematics'),L('134','Agriculture')]),
+ humanities:common.concat([L('109A','History'),L('110','Geography and Environment'),L('112','Civics and Citizenship'),L('134','Agriculture')]),
+ business:common.concat([L('146','Accounting'),L('152','Finance and Banking'),L('143','Business Entrepreneurship'),L('134','Agriculture')]),
+ general:common.concat([L('134','Agriculture')])
+};
+
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const x=parseFloat(String(v).replace(',','.'));return isFinite(x)&&x>0?x:0};
+const fmt=n=>Number.isInteger(n)?String(n):String(+n.toFixed(2));
+function gradeOf(pct){if(pct>=80)return[5,'A+'];if(pct>=70)return[4,'A'];if(pct>=60)return[3.5,'A-'];if(pct>=50)return[3,'B'];if(pct>=40)return[2,'C'];if(pct>=33)return[1,'D'];return[0,'F']}
+function gpaGrade(g){if(g>=5)return'A+';if(g>=4)return'A';if(g>=3.5)return'A-';if(g>=3)return'B';if(g>=2)return'C';if(g>=1)return'D';return'F'}
+const inp=k=>`<input class="n ${k}" inputmode="decimal" autocomplete="off">`;
+const cd=t=>`<td class="code"><div contenteditable="true" spellcheck="false">${esc(t)}</div></td>`;
+const sb=(t,full)=>`<td class="sub"><div contenteditable="true" spellcheck="false">${esc(t)}</div>${full?`<span class="fm noprint" title="Full marks of this subject">/<input class="full" value="${full}"></span>`:''}</td>`;
+
+/* ---------- build marks rows ---------- */
+function makeGroup(d){
+ const tb=document.createElement('tbody');tb.className='grp';
+ let h='';
+ if(d.codes.length===1){
+  h=`<tr>${cd(d.codes[0])}${sb(d.names[0],d.full)}
+  <td colspan="2">${inp('w')}</td><td colspan="2">${inp('m')}</td><td colspan="2">${inp('ca')}</td><td colspan="2">${inp('p')}</td>
+  <td class="b tot"></td><td class="b">${inp('hi')}</td><td class="b gp"></td><td class="b gr"></td></tr>`;
+ }else{
+  h=`<tr>${cd(d.codes[0])}${sb(d.names[0],d.full)}
+  <td>${inp('w')}</td><td rowspan="2" class="b sw"></td>
+  <td>${inp('m')}</td><td rowspan="2" class="b sm"></td>
+  <td>${inp('ca')}</td><td rowspan="2" class="b sc"></td>
+  <td>${inp('p')}</td><td rowspan="2" class="b sp"></td>
+  <td rowspan="2" class="b tot"></td><td rowspan="2" class="b">${inp('hi')}</td><td rowspan="2" class="b gp"></td><td rowspan="2" class="b gr"></td></tr>
+  <tr>${cd(d.codes[1])}${sb(d.names[1],0)}<td>${inp('w')}</td><td>${inp('m')}</td><td>${inp('ca')}</td><td>${inp('p')}</td></tr>`;
+ }
+ tb.innerHTML=h;
+ tb.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));
+ return tb;
+}
+function loadSubjects(){
+ const cls=$('classSelect').value,grp=$('groupSelect').value;
+ $('classLabel').textContent=cls==='9'?'Nine':'Ten';
+ $('groupLabel').textContent=grp==='general'?'':grp==='business'?'Business Studies':grp[0].toUpperCase()+grp.slice(1);
+ $('exam2').textContent=(cls==='9'?'Nine':'Ten')+'/Equivalent Result Publication 2026';
+ document.querySelectorAll('#marks tbody.grp').forEach(t=>t.remove());
+ const tf=document.querySelector('#marks tfoot');
+ (groups[grp]||common).forEach(d=>tf.before(makeGroup(d)));
+ calc();
+}
+function addSubject(){
+ document.querySelector('#marks tfoot').before(makeGroup(L('','New Subject')));calc();
+}
+
+/* ---------- calculation ---------- */
+function calc(){
+ let sum=0,hi=0,hiHas=false,pts=0,n=0,fail=false,any=false;
+ document.querySelectorAll('#marks tbody.grp').forEach(g=>{
+  const first=g.rows[0];
+  const full=Math.max(1,num(g.querySelector('.full').value)||100);
+  let tot=0,has=false;
+  ['w','m','ca','p'].forEach(k=>{
+   let s=0,colHas=false;
+   g.querySelectorAll('input.'+k).forEach(i=>{if(i.value.trim()!==''){colHas=true;s+=num(i.value)}});
+   if(colHas){has=true;tot+=s}
+   const sc=first.querySelector('.s'+(k==='ca'?'c':k));if(sc)sc.textContent=colHas?fmt(s):'';
+  });
+  const T=first.querySelector('.tot'),G=first.querySelector('.gp'),R=first.querySelector('.gr');
+  if(has){
+   const [gp,gr]=gradeOf(tot/full*100);
+   T.textContent=fmt(tot);G.textContent=String(gp);R.textContent=gr;
+   sum+=tot;pts+=gp;n++;any=true;if(gr==='F')fail=true;
+  }else{T.textContent=G.textContent=R.textContent='';}
+  const h=first.querySelector('input.hi');if(h&&h.value.trim()!==''){hi+=num(h.value);hiHas=true}
+ });
+ const gpa=n?(fail?0:pts/n):null;
+ $('totalMarks').textContent=any?fmt(sum):'';
+ $('totalHighest').textContent=hiHas?fmt(hi):'';
+ $('overallGP').textContent=n?gpa.toFixed(2):'';
+ $('overallGrade').textContent=n?gpaGrade(gpa):'';
+ $('gpaValue').textContent=n?gpa.toFixed(2):'';
+ $('gradeValue').textContent=n?gpaGrade(gpa):'';
+ fitPage();
+}
+
+/* ---------- keep everything on one page ---------- */
+function fitPage(){
+ const root=document.documentElement,content=$('content'),lower=$('lower');
+ const steps=[[20,9.8],[18,9.4],[16,9],[15,8.6],[14,8.2],[13,7.8]];
+ for(const [rh,fs] of steps){
+  root.style.setProperty('--rh',rh+'px');root.style.setProperty('--tfs',fs+'px');
+  const bottom=8+lower.offsetTop+lower.offsetHeight;   // page y of the lower panels' bottom edge
+  if(bottom<=884)break;
+ }
+}
+
+/* ---------- overall report rows ---------- */
+(function(){
+ const tb=$('overallRows');let h='';
+ for(let r=0;r<12;r++)h+='<tr>'+'<td contenteditable="true"></td>'.repeat(9)+'</tr>';
+ h+='<tr><td contenteditable="true">Overall</td><td colspan="8" contenteditable="true"></td></tr>';
+ tb.innerHTML=h;
+})();
+
+/* ---------- school name fit + watermark ---------- */
+function fitName(){
+ const el=$('schoolName');let s=40;el.style.fontSize=s+'px';
+ while(el.scrollWidth>el.clientWidth&&s>12){s-=1;el.style.fontSize=s+'px'}
+}
+function buildWM(){
+ const t=($('schoolName').textContent.trim()||'School Name');
+ const w=$('wmText');w.innerHTML='';
+ for(let i=0;i<40;i++){const d=document.createElement('div');d.textContent=(t+'     ').repeat(9);d.style.marginLeft=(i%2?-150:0)+'px';w.appendChild(d)}
+}
+$('schoolName').addEventListener('input',()=>{fitName();buildWM()});
+$('schoolName').addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault()});
+document.querySelectorAll('.name,.exam1,.exam2').forEach(el=>el.addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault()}));
+
+/* ---------- logo + signature import ---------- */
+function setLogo(src){
+ const img=$('logoImg'),box=$('logoBox'),wm=$('wmLogo');
+ if(src){img.src=src;img.hidden=false;box.classList.add('has');wm.src=src;wm.hidden=false}
+ else{img.removeAttribute('src');img.hidden=true;box.classList.remove('has');wm.removeAttribute('src');wm.hidden=true}
+}
+function setSig(src){
+ const img=$('sigImg');
+ if(src){img.src=src;img.hidden=false}else{img.removeAttribute('src');img.hidden=true}
+}
+function readFile(file,cb){
+ if(!file||!file.type.startsWith('image/'))return;
+ const fr=new FileReader();fr.onload=()=>cb(fr.result);fr.readAsDataURL(file);
+}
+function pickLogo(){$('logoFile').click()}
+function pickSig(){$('sigFile').click()}
+function removeLogo(){setLogo('');try{localStorage.removeItem('rs_logo')}catch(e){}}
+$('logoBox').addEventListener('click',pickLogo);
+$('logoBox').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickLogo()}});
+$('sigBox').addEventListener('click',pickSig);
+$('logoFile').addEventListener('change',e=>{readFile(e.target.files[0],src=>{setLogo(src);try{localStorage.setItem('rs_logo',src)}catch(err){}});e.target.value=''});
+$('sigFile').addEventListener('change',e=>{readFile(e.target.files[0],src=>{setSig(src);try{localStorage.setItem('rs_sig',src)}catch(err){}});e.target.value=''});
+try{const a=localStorage.getItem('rs_logo');if(a)setLogo(a);const b=localStorage.getItem('rs_sig');if(b)setSig(b)}catch(e){}
+
+/* ---------- screen zoom (print is always exact A4) ---------- */
+function setZoom(){
+ const z=Math.max(.4,Math.min(1.1538,(window.innerWidth-16)/688));
+ document.documentElement.style.setProperty('--z',z);
+}
+window.addEventListener('resize',setZoom);
+function resetSheet(){if(confirm('Reset the sheet and discard your edits? (Your imported logo is kept.)'))location.reload()}
+
+setZoom();
+loadSubjects();
+fitName();buildWM();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitName();fitPage()});
+</script>
+</body>
+</html>
